@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockGuard — Vet Coinbase Tokenized Stocks on Base Before You Buy</title>
+<meta name="description" content="StockGuard is a read-only vetting tool for Coinbase tokenized stocks (NVDAc, AAPLc, METAc, GOOGLc) on Base: peg vs the real share, liquidity, holder concentration and contract controls. No trading. Not financial advice.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">SG</div>
+      <div>
+        <h1>StockGuard</h1>
+        <p class="tagline">Vet Coinbase tokenized stocks on Base <b>before</b> you buy.</p>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span id="mode-badge" class="pill pill-live">● LIVE DATA</span>
+      <span class="pill pill-readonly">READ-ONLY · NO TRADING</span>
+    </div>
+  </div>
+  <div class="rainbow" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="panel intro">
+    <p><b>What this checks, in plain English:</b> (1) is the token really a Coinbase tokenized stock?
+    (2) does its price track the real share? (3) is there enough liquidity &amp; volume?
+    (4) how concentrated are holders? (5) what controls does the contract have?
+    Verdicts are computed live in your browser from public data — <b>nothing here trades, buys or sells.</b></p>
+    <div class="scan-row">
+      <button id="run-scan" class="btn primary" type="button">↻ Refresh live check</button>
+      <span class="muted small">API calls this session: <b id="api-calls">0</b></span>
+      <span id="scan-status" class="muted small" aria-live="polite"></span>
+    </div>
+    <p id="snapshot-note" class="muted small"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Verdict board — 4 Coinbase tokenized stocks on Base</h2>
+    <div id="verdict-board" class="board" aria-live="polite">
+      <p class="muted">Loading checks…</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🔍 Check any Base tokenized stock</h2>
+    <p class="muted small">Paste a Base contract address (0x…). StockGuard fetches its Dexscreener pair and GoPlus
+    security flags and scores it with the same rules. The real-share price comparison only works for the
+    four tracked tickers above.</p>
+    <div class="lookup-row">
+      <input id="lookup-input" type="text" placeholder="Paste a Base contract address, e.g. 0xb200…" autocomplete="off" spellcheck="false">
+      <button id="lookup-btn" class="btn" type="button">Investigate</button>
+    </div>
+    <div id="lookup-result"></div>
+  </section>
+
+  <section class="panel how">
+    <h2>How the verdict works</h2>
+    <ul class="rules">
+      <li><span class="badge v-avoid">AVOID</span> Honeypot flag, peg error over 5%, or ~zero liquidity.</li>
+      <li><span class="badge v-caution">CAUTION</span> Owner controls active (mint / pause / denylist), top-10 holders over 50%, or peg error 1–3%.</li>
+      <li><span class="badge v-safe">SAFE</span> Peg error under 1% <b>and</b> liquidity over $100K <b>and</b> no honeypot flag <b>and</b> no active owner controls.</li>
+    </ul>
+    <p class="muted small"><b>Honest note on “owner controls”:</b> Coinbase tokenized stocks are issued under the
+    B20 compliance standard — the issuer can mint, burn, pause transfers and block addresses. That is a
+    compliance feature, <b>not</b> a rug pull — but it is real centralization risk, so no Coinbase tokenized
+    stock can score SAFE here until those controls are renounced or proven inactive. Tokens are backed 1:1 by
+    real shares, custodied by Alpaca (a regulated broker), priced by a Chainlink oracle, and traded mainly on
+    Aerodrome. They are <b>not available to US users</b> (Reg S).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Data sources &amp; live status</h2>
+    <div id="source-status" class="sources"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="disclaimer">
+    <b>⚠ Read-only analysis tool. Not financial advice. No trading here.</b>
+    Scores are rule-based heuristics from public data, not an audit. Tokenized stocks are not available to US
+    persons. Always verify the contract address yourself before interacting with any token.
+  </div>
+  <p class="small">StockGuard · Base Stocks Maxxing Builder Quest (Agentic Stock Finance track) · Built by
+  <a href="https://github.com/zfamsz" target="_blank" rel="noopener">zfamsz</a> ·
+  <a href="https://github.com/zfamsz/stockguard" target="_blank" rel="noopener">Source on GitHub</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
