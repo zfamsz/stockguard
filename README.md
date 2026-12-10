@@ -24,7 +24,7 @@ StockGuard checks four Coinbase tokenized stocks on Base — `NVDAc`, `AAPLc`, `
 
 ## Live demo
 
-https://stockguard.pages.dev
+https://stockguard-59l.pages.dev
 
 ## Run it locally
 
