@@ -61,16 +61,20 @@
   <section class="panel how">
     <h2>How the verdict works</h2>
     <ul class="rules">
-      <li><span class="badge v-avoid">AVOID</span> Honeypot flag, peg error over 5%, or ~zero liquidity.</li>
-      <li><span class="badge v-caution">CAUTION</span> Owner controls active (mint / pause / denylist), top-10 holders over 50%, or peg error 1–3%.</li>
-      <li><span class="badge v-safe">SAFE</span> Peg error under 1% <b>and</b> liquidity over $100K <b>and</b> no honeypot flag <b>and</b> no active owner controls.</li>
+      <li><span class="badge v-avoid">AVOID</span> Peg error over 5%, or ~zero liquidity. (A honeypot flag would also force AVOID — but GoPlus returns no honeypot field for these contracts, so this demo never invents one.)</li>
+      <li><span class="badge v-caution">CAUTION</span> Top-10 holder concentration over 50% (read the wrapper context below), peg error 1–3%, or a worrying GoPlus flag.</li>
+      <li><span class="badge v-safe">SAFE</span> Peg error under 1% <b>and</b> liquidity over $100K <b>and</b> no honeypot flag reported.</li>
     </ul>
-    <p class="muted small"><b>Honest note on “owner controls”:</b> Coinbase tokenized stocks are issued under the
-    B20 compliance standard — the issuer can mint, burn, pause transfers and block addresses. That is a
-    compliance feature, <b>not</b> a rug pull — but it is real centralization risk, so no Coinbase tokenized
-    stock can score SAFE here until those controls are renounced or proven inactive. Tokens are backed 1:1 by
-    real shares, custodied by Alpaca (a regulated broker), priced by a Chainlink oracle, and traded mainly on
-    Aerodrome. They are <b>not available to US users</b> (Reg S).</p>
+    <p class="muted small"><b>Honest note on holder concentration:</b> top-10 shares look scary (76–91%) — but the
+    largest holder is the <b>same contract address on all four tokens</b> (0xa4d5…864e, 36–67%), most likely the
+    B20 wrapper / custody vault, and most of the top 10 are contracts (pools, vaults), not individual wallets.
+    The raw number overstates retail whale risk, so the verdict explains this instead of just flashing a red number.</p>
+    <p class="muted small"><b>Honest note on “permissioned” tokens:</b> Coinbase tokenized stocks are permissioned by
+    design under Reg S — transfers are restricted by the issuer and the tokens are not available to US users.
+    That is the product's design per Coinbase's tokenized-stocks documentation, <b>not</b> a finding from GoPlus:
+    GoPlus returns no mint / pause / denylist fields for these contracts, so this demo does not claim those
+    powers as a GoPlus result. Tokens are backed 1:1 by real shares, custodied by Alpaca (a regulated broker),
+    priced by a Chainlink oracle, and traded mainly on Aerodrome.</p>
   </section>
 
   <section class="panel">
