@@ -14,11 +14,13 @@ StockGuard checks four Coinbase tokenized stocks on Base — `NVDAc`, `AAPLc`, `
 
 | Verdict | Rule |
 |---|---|
-| 🔴 **AVOID** | Honeypot flag, peg error over 5%, or ~zero liquidity. |
-| 🟡 **CAUTION** | Owner controls active (mint / pause / denylist), top-10 holders over 50%, or peg error 1–3%. |
-| 🟢 **SAFE** | Peg error under 1% **and** liquidity over $100K **and** no honeypot flag **and** no active owner controls. |
+| 🔴 **AVOID** | Peg error over 5%, or ~zero liquidity. (A honeypot flag would also force AVOID — but GoPlus returns no honeypot field for these contracts, so this demo never invents one.) |
+| 🟡 **CAUTION** | Top-10 holder concentration over 50% (with the wrapper context below), peg error 1–3%, or a worrying GoPlus flag. |
+| 🟢 **SAFE** | Peg error under 1% **and** liquidity over $100K **and** no honeypot flag reported. |
 
-**Honest note on owner controls:** Coinbase tokenized stocks are issued under the B20 compliance standard — the issuer can mint, burn, pause transfers and block addresses. That is a compliance feature, **not** a rug pull, but it is real centralization risk, so no Coinbase tokenized stock can score SAFE here until those controls are renounced or proven inactive. Tokens are backed 1:1 by real shares, custodied by Alpaca (a regulated broker), priced by a Chainlink oracle, and traded mainly on Aerodrome. They are **not available to US users** (Reg S).
+**Honest note on holder concentration:** top-10 shares look scary (AAPLc 76.7%, NVDAc 79.7%, METAc 90.5%, GOOGLc 84.0% — GoPlus, live 11 Dec 2026) — but the largest holder is the **same contract address on all four tokens** (`0xa4d5947eb727a052bae69c593ffc84247ec9864e`, 36–67%), most likely the B20 wrapper / custody vault, and most of the top 10 are contracts (pools, vaults), not individual wallets. The raw number overstates retail whale risk, so the verdict explains this instead of just flashing a red number.
+
+**Honest note on "permissioned" tokens:** Coinbase tokenized stocks are permissioned by design under Reg S — transfers are restricted by the issuer and the tokens are not available to US users. That is the product's design per Coinbase's tokenized-stocks documentation, **not** a finding from GoPlus: GoPlus returns no mint / pause / denylist fields for these contracts, so this repo does not claim those powers as a GoPlus result. Tokens are backed 1:1 by real shares, custodied by Alpaca (a regulated broker), priced by a Chainlink oracle, and traded mainly on Aerodrome.
 
 ## Live demo
 
@@ -38,10 +40,14 @@ python3 -m http.server 8000
 
 | Source | What it provides | Browser status |
 |---|---|---|
-| [Dexscreener API](https://docs.dexscreener.com/api/reference) | Token price, liquidity, volume 24h, market cap | **Live** — CORS open (`access-control-allow-origin: *`), fetched in the browser |
-| [Yahoo Finance](https://query1.finance.yahoo.com/v8/finance/chart/AAPL) | Real-share price (AAPL / NVDA / META / GOOGL) | **Snapshot 11 Dec 2026** — browser fetch is blocked (no CORS headers, frequent 429 rate-limits), so the app tries once and falls back to the labelled snapshot |
-| [GoPlus Token Security API](https://gopluslabs.io/token-security-api) | Honeypot flag, open source, buy/sell tax, holder count | **Snapshot 11 Dec 2026** — several fields return `null` for these contracts; the app tries live and falls back to the labelled snapshot |
-| Holder data | AAPLc: 6,261 holders, top-10 76.9% (verified snapshot 11 Dec 2026). Other tickers: no verified keyless source — shown as `n/a`, never invented. | **Snapshot / n/a** |
+| [Dexscreener API](https://docs.dexscreener.com/api/reference) | Token price, total liquidity, volume 24h, market cap — summed across all Base pairs of the canonical contract | **Live** — CORS open (`access-control-allow-origin: *`), fetched in the browser |
+| [GoPlus Token Security API](https://gopluslabs.io/token-security-api) | Holder count, top-10 holders + %, top-1 holder, open source, buy/sell/transfer tax (per-address calls — the batch endpoint only returns a subset) | **Live** — CORS open (echoes Origin), fetched in the browser |
+| [Yahoo Finance](https://query2.finance.yahoo.com/v8/finance/chart/AAPL) | Real-share price (AAPL / NVDA / META / GOOGL) — Nasdaq close 10 Dec 2026: $341.43 / $125.57 / $649.34 / $271.98 | **Snapshot 11 Dec 2026** — browser fetch is blocked (no CORS headers, preflight 429) |
+| [Stooq](https://stooq.com/q/l/?s=aapl.us&f=sd2t2ohlcv&h&e=csv) | Tested as a CORS-friendly alternative for share prices | **Not usable** — CSV endpoint returns HTTP 404 (tested 11 Dec 2026) |
+
+Holder data is **live from GoPlus** (11 Dec 2026): AAPLc 6,313 holders / top-10 76.7%; NVDAc 14,204 / 79.7%; METAc 4,886 / 90.5%; GOOGLc 9,018 / 84.0%. If GoPlus fails when the page loads, the app falls back to these labelled snapshot values. No holder numbers are ever invented.
+
+**GoPlus field honesty:** GoPlus returns `holder_count`, `holders`, `is_open_source`, `is_in_dex`, `buy_tax`, `sell_tax`, `transfer_tax`, `owner_address` for these contracts — it does **not** return `is_mintable`, `is_honeypot`, `transfer_pausable`, or `owner_change_balance`. This project never claims mint/pause/denylist powers as a GoPlus finding.
 
 If any API fails when the page loads, its fields fall back to clearly labelled snapshot data — the demo never presents snapshot data as live.
 
@@ -53,7 +59,9 @@ python3 ~/workspace/cloudflare-pages/deploy.py stockguard site/
 
 ## Project context
 
-Built for the **Base Stocks Maxxing Builder Quest**, track **Agentic Stock Finance** (submission deadline 13 Dec 2026). This tool is analysis only: the quest forbids building trading for US users, and StockGuard has no trading functionality at all.
+Built for the **Base Stocks Maxxing Builder Quest**, track **Agentic Stock Finance — $21,000** (submission deadline 13 Dec 2026 06:59 WIB; submit via video demo post on X tagging @buildonbase + the official form at https://forms.gle/VRVdzrCpBsSBXHNQA). This tool is analysis only: the quest forbids building trading for US users, and StockGuard has no trading functionality at all.
+
+**Differentiation:** the official showcase already lists a direct competitor, [StockSentinel](https://www.base.org/stocksmaxxing) ("AI research across all 415 stock tokens, priced against Chainlink feeds"). StockGuard differs by doing **vetting, not just research**: a 5-pillar check (authenticity, peg, liquidity, holder concentration, contract flags) that resolves into a single SAFE / CAUTION / AVOID verdict with honest, sourced reasons — on four verified Coinbase tokenized stocks, with canonical contract addresses hardcoded (impostor tickers with the same symbols exist on Dexscreener and are excluded by design).
 
 ## Disclaimer
 
