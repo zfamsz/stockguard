@@ -1,6 +1,8 @@
 # StockGuard
 
-<img src="https://stockguard-alt.pages.dev/logo.png" alt="StockGuard logo — robot guard with a candlestick chart shield" width="160">
+<p align="center">
+  <img src="https://stockguard-alt.pages.dev/logo.png" alt="StockGuard logo — robot guard with a candlestick chart shield" width="160">
+</p>
 
 **Vet Coinbase tokenized stocks on Base before you buy.** A read-only web tool — no trading, no wallet connection, no buy/sell buttons.
 
