@@ -1,5 +1,7 @@
 # StockGuard
 
+<img src="https://stockguard-alt.pages.dev/logo.png" alt="StockGuard logo — robot guard with a candlestick chart shield" width="160">
+
 **Vet Coinbase tokenized stocks on Base before you buy.** A read-only web tool — no trading, no wallet connection, no buy/sell buttons.
 
 StockGuard checks four Coinbase tokenized stocks on Base — `NVDAc`, `AAPLc`, `METAc`, `GOOGLc` — against five questions:
