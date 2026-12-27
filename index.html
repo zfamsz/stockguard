@@ -46,7 +46,7 @@
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="check">
     <h2>🔍 Check any Base tokenized stock</h2>
     <p class="muted small">Paste a Base contract address (0x…). StockGuard fetches its Dexscreener pair and GoPlus
     security flags and scores it with the same rules. The real-share price comparison only works for the
@@ -58,7 +58,7 @@
     <div id="lookup-result"></div>
   </section>
 
-  <section class="panel how">
+  <section class="panel how" id="how-it-works">
     <h2>How the verdict works</h2>
     <ul class="rules">
       <li><span class="badge v-avoid">AVOID</span> Peg error over 5%, or ~zero liquidity. (A honeypot flag would also force AVOID — but GoPlus returns no honeypot field for these contracts, so this demo never invents one.)</li>
@@ -77,7 +77,7 @@
     priced by a Chainlink oracle, and traded mainly on Aerodrome.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="sources">
     <h2>Data sources &amp; live status</h2>
     <div id="source-status" class="sources"></div>
   </section>
@@ -89,9 +89,21 @@
     Scores are rule-based heuristics from public data, not an audit. Tokenized stocks are not available to US
     persons. Always verify the contract address yourself before interacting with any token.
   </div>
-  <p class="small">StockGuard · Base Stocks Maxxing Builder Quest (Agentic Stock Finance track) · Built by
-  <a href="https://github.com/zfamsz" target="_blank" rel="noopener">zfamsz</a> ·
-  <a href="https://github.com/zfamsz/stockguard" target="_blank" rel="noopener">Source on GitHub</a></p>
+  <nav class="footer-nav" aria-label="Footer">
+    <div>
+      <h3>Product</h3>
+      <a href="#how-it-works">How it works</a>
+      <a href="#check">Check a token</a>
+      <a href="#sources">Data sources</a>
+    </div>
+    <div>
+      <h3>Build</h3>
+      <a href="https://github.com/zfamsz/stockguard" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/zfamsz/stockguard#readme" target="_blank" rel="noopener">Docs</a>
+      <a href="https://github.com/zfamsz/stockguard/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+    </div>
+  </nav>
+  <p class="small">StockGuard by <a href="https://github.com/zfamsz" target="_blank" rel="noopener">zfamsz</a> · Read-only vetting, computed live from public data. Every verdict shows its reasons.</p>
 </footer>
 
 <script src="app.js"></script>
