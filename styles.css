@@ -168,6 +168,10 @@ ul.reasons li { margin: 3px 0; }
 }
 footer { max-width: 1020px; margin: 0 auto; padding: 0 20px 28px; }
 footer p { margin-top: 10px; }
+.footer-nav { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 18px; }
+.footer-nav h3 { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.footer-nav a { display: block; padding: 3px 0; color: inherit; text-decoration: none; font-weight: 600; }
+.footer-nav a:hover { color: var(--base-blue); }
 @media (max-width: 600px) {
   .board { grid-template-columns: 1fr; }
   h1 { font-size: 1.6rem; }

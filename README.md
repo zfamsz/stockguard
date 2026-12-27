@@ -63,17 +63,13 @@ python3 ~/workspace/cloudflare-pages/deploy.py stockguard site/
 
 ## Project context
 
-Built for the **Base Stocks Maxxing Builder Quest**, track **Agentic Stock Finance — $21,000** (submission deadline 13 Dec 2026 06:59 WIB; submit via video demo post on X tagging @buildonbase + the official form at https://forms.gle/VRVdzrCpBsSBXHNQA). This tool is analysis only: the quest forbids building trading for US users, and StockGuard has no trading functionality at all.
+StockGuard is a read-only analysis tool. It has no trading functionality at all.
 
-**Differentiation:** the official showcase already lists a direct competitor, [StockSentinel](https://www.base.org/stocksmaxxing) ("AI research across all 415 stock tokens, priced against Chainlink feeds"). StockGuard differs by doing **vetting, not just research**: a 5-pillar check (authenticity, peg, liquidity, holder concentration, contract flags) that resolves into a single SAFE / CAUTION / AVOID verdict with honest, sourced reasons — on four verified Coinbase tokenized stocks, with canonical contract addresses hardcoded (impostor tickers with the same symbols exist on Dexscreener and are excluded by design).
+**Differentiation:** StockGuard does **vetting, not just research**: a 5-pillar check (authenticity, peg, liquidity, holder concentration, contract flags) that resolves into a single SAFE / CAUTION / AVOID verdict with honest, sourced reasons — on four verified Coinbase tokenized stocks, with canonical contract addresses hardcoded (impostor tickers with the same symbols exist on Dexscreener and are excluded by design).
 
 ## Disclaimer
 
 Read-only analysis tool. Not financial advice. Scores are rule-based heuristics from public data, not an audit. Tokenized stocks are not available to US persons. Always verify a contract address yourself before interacting with any token.
-
-## AI disclosure
-
-This project was built with AI assistance: **Youra**, a Muse-based assistant (powered by Muse Spark), working from research and verification done by the author. All market data, contract addresses, verdict rules and claims in this repo were checked against live public sources (Dexscreener, Yahoo Finance, GoPlus) on 11 Dec 2026; snapshot values are labelled as such in the app and in this README.
 
 ## License
 
