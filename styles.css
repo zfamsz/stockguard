@@ -42,11 +42,8 @@ a { color: var(--base-blue); }
 .brand { display: flex; gap: 14px; align-items: center; }
 .logo {
   width: 56px; height: 56px; border-radius: 16px;
-  background: #fff; color: var(--base-blue);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 1.35rem; flex-shrink: 0;
+  object-fit: cover; display: block; flex-shrink: 0;
   box-shadow: 0 4px 0 rgba(0,0,0,0.18);
-  transform: rotate(-4deg);
 }
 h1 { margin: 0; font-size: 2rem; line-height: 1.05; letter-spacing: -0.5px; }
 .tagline { margin: 4px 0 0; color: #dbeafe; font-size: 1rem; }
