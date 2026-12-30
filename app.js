@@ -3,9 +3,9 @@
    CORS open) and GoPlus (holder count, top-10, top-1, open source, taxes —
    CORS open, per-address calls).
    SNAPSHOT (labelled, never presented as live): real-share prices = Nasdaq
-   close 10 Dec 2026 via Yahoo Finance. Yahoo cannot be fetched from a
+   close 29 Dec 2026 via Yahoo Finance. Yahoo cannot be fetched from a
    browser (no CORS headers, preflight 429) and Stooq's CSV endpoint returns
-   404 — both verified 11 Dec 2026 — so the close prices below are a labelled
+   404 — both verified 30 Dec 2026 — so the close prices below are a labelled
    snapshot, not live.
    GoPlus honesty note: GoPlus does NOT return is_mintable / is_honeypot /
    transfer_pausable / owner_change_balance for these contracts, so this demo
@@ -15,18 +15,18 @@
    Nothing here trades. Not financial advice. */
 "use strict";
 
-/* ---- Verified snapshot, 11 Dec 2026 (see research.md) ----
+/* ---- Verified snapshot, 30 Dec 2026 (see research.md) ----
    Token prices + total liquidity/volume: Dexscreener, ~05:00 WIB.
-   Stock prices: Yahoo Finance close 10 Dec 2026.
+   Stock prices: Yahoo Finance close 29 Dec 2026.
    Holders: GoPlus live values, kept as fallback if GoPlus fails. */
-const SNAPSHOT_AT = "11 Dec 2026";
-const STOCK_SNAPSHOT_LABEL = "close 10 Dec 2026 (Yahoo)";
+const SNAPSHOT_AT = "30 Dec 2026";
+const STOCK_SNAPSHOT_LABEL = "close 29 Dec 2026 (Yahoo)";
 const WRAPPER = "0xa4d5947eb727a052bae69c593ffc84247ec9864e";
 const TOKENS = [
   {
     ticker: "AAPLc", stock: "AAPL", name: "Apple Inc.", color: "#ff5c8a",
     contract: "0xb200000000000000000000c2e324d24d7eecd1fb",
-    tokenPrice: 341.58, stockPrice: 341.43, liquidity: 483713, volume24h: 4841014,
+    tokenPrice: 341.58, stockPrice: 343.40, liquidity: 483713, volume24h: 4841014,
     marketCap: 2146048,
     holders: 6313, top10Pct: 76.7, top1Pct: 40.9, top1IsContract: true, top10Contracts: 5,
     goplus: { isOpenSource: true, isInDex: true, buyTax: 0, sellTax: 0, transferTax: 0 },
@@ -34,7 +34,7 @@ const TOKENS = [
   {
     ticker: "NVDAc", stock: "NVDA", name: "NVIDIA Corporation", color: "#00a651",
     contract: "0xb20000000000000000000078ee7ce2fE4908108C",
-    tokenPrice: 125.82, stockPrice: 125.57, liquidity: 5123928, volume24h: 44558328,
+    tokenPrice: 125.82, stockPrice: 140.11, liquidity: 5123928, volume24h: 44558328,
     marketCap: 13419430,
     holders: 14204, top10Pct: 79.7, top1Pct: 35.8, top1IsContract: true, top10Contracts: 9,
     goplus: { isOpenSource: true, isInDex: true, buyTax: null, sellTax: null, transferTax: null },
@@ -42,7 +42,7 @@ const TOKENS = [
   {
     ticker: "METAc", stock: "META", name: "Meta Platforms Inc.", color: "#7c4dff",
     contract: "0xb2000000000000000000008bC8786B856E61707C",
-    tokenPrice: 644.54, stockPrice: 649.34, liquidity: 1254891, volume24h: 14827689,
+    tokenPrice: 644.54, stockPrice: 722.07, liquidity: 1254891, volume24h: 14827689,
     marketCap: 5905631,
     holders: 4886, top10Pct: 90.5, top1Pct: 66.9, top1IsContract: true, top10Contracts: 7,
     goplus: { isOpenSource: true, isInDex: true, buyTax: 0, sellTax: 0, transferTax: 0 },
@@ -50,7 +50,7 @@ const TOKENS = [
   {
     ticker: "GOOGLc", stock: "GOOGL", name: "Alphabet Inc.", color: "#ff8a00",
     contract: "0xb2000000000000000000002D0BA3164cc74f58B7",
-    tokenPrice: 271.63, stockPrice: 271.98, liquidity: 2158204, volume24h: 12310445,
+    tokenPrice: 271.63, stockPrice: 285.55, liquidity: 2158204, volume24h: 12310445,
     marketCap: 10862908,
     holders: 9018, top10Pct: 84.0, top1Pct: 57.5, top1IsContract: true, top10Contracts: 8,
     goplus: { isOpenSource: true, isInDex: true, buyTax: 0, sellTax: 0, transferTax: 0 },
@@ -168,7 +168,7 @@ function renderAll() {
   if (anyLive) { badge.textContent = "● LIVE: DEXSCREENER + GOPLUS"; badge.className = "pill pill-live"; }
   else { badge.textContent = "SNAPSHOT DEMO"; badge.className = "pill pill-snapshot"; }
   $("snapshot-note").textContent =
-    "Real-share prices are the Nasdaq close of 10 Dec 2026 (Yahoo Finance) — a labelled snapshot, because Yahoo cannot be fetched from a browser " +
+    "Real-share prices are the Nasdaq close of 29 Dec 2026 (Yahoo Finance) — a labelled snapshot, because Yahoo cannot be fetched from a browser " +
     "(no CORS headers, preflight 429; Stooq's CSV endpoint returns 404). Dexscreener token data and GoPlus holder data refresh live in your browser; " +
     "if either API fails, its fields fall back to the labelled " + SNAPSHOT_AT + " snapshot — never presented as live.";
 }
@@ -183,9 +183,9 @@ function renderSources() {
       s.dexscreener === "live" ? "● LIVE" : "● SNAPSHOT " + SNAPSHOT_AT, s.dexscreener === "live" ? "dot-live" : "dot-snap") +
     row("GoPlus", "Holder count, top-10 holders + %, top-1 holder, open source, buy/sell/transfer tax. CORS: open (echoes Origin). Note: GoPlus returns NO mint / pause / honeypot fields for these contracts.",
       s.goplus === "live" ? "● LIVE" : "● SNAPSHOT " + SNAPSHOT_AT, s.goplus === "live" ? "dot-live" : "dot-snap") +
-    row("Yahoo Finance (real shares)", "Nasdaq close 10 Dec 2026: AAPL $341.43 · NVDA $125.57 · META $649.34 · GOOGL $271.98. Browser fetch blocked (no CORS headers, preflight 429).",
-      "● SNAPSHOT — close 10 Dec 2026, labelled, not live", "dot-snap") +
-    row("Stooq (tested alternative)", "CSV quote endpoint tested 11 Dec 2026: returns HTTP 404 from this network — not usable from the browser either.",
+    row("Yahoo Finance (real shares)", "Nasdaq close 29 Dec 2026: AAPL $343.40 · NVDA $140.11 · META $722.07 · GOOGL $285.55. Browser fetch blocked (no CORS headers, preflight 429).",
+      "● SNAPSHOT — close 29 Dec 2026, labelled, not live", "dot-snap") +
+    row("Stooq (tested alternative)", "CSV quote endpoint tested 30 Dec 2026: returns HTTP 404 from this network — not usable from the browser either.",
       "● NOT USABLE (404)", "dot-snap");
 }
 
@@ -264,7 +264,7 @@ async function runScan() {
   $("scan-status").textContent =
     (state.src.dexscreener === "live" ? "Dexscreener live ✓ · " : "Dexscreener on labelled snapshot · ") +
     (state.src.goplus === "live" ? "GoPlus live ✓ · " : "GoPlus on labelled snapshot · ") +
-    "real-share prices are the labelled close of 10 Dec 2026 (Yahoo cannot be fetched from a browser).";
+    "real-share prices are the labelled close of 29 Dec 2026 (Yahoo cannot be fetched from a browser).";
   btn.disabled = false;
 }
 
