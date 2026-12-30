@@ -1,7 +1,7 @@
 # StockGuard
 
 <p align="center">
-  <img src="logo.png" alt="StockGuard logo — robot guard with a candlestick chart shield" width="160">
+  <img src="https://stockguard-alt.pages.dev/logo.png" alt="StockGuard logo — robot guard with a candlestick chart shield" width="160">
 </p>
 
 **Vet Coinbase tokenized stocks on Base before you buy.** A read-only web tool — no trading, no wallet connection, no buy/sell buttons.
@@ -46,7 +46,7 @@ python3 -m http.server 8000
 |---|---|---|
 | [Dexscreener API](https://docs.dexscreener.com/api/reference) | Token price, total liquidity, volume 24h, market cap — summed across all Base pairs of the canonical contract | **Live** — CORS open (`access-control-allow-origin: *`), fetched in the browser |
 | [GoPlus Token Security API](https://gopluslabs.io/token-security-api) | Holder count, top-10 holders + %, top-1 holder, open source, buy/sell/transfer tax (per-address calls — the batch endpoint only returns a subset) | **Live** — CORS open (echoes Origin), fetched in the browser |
-| [Yahoo Finance](https://query2.finance.yahoo.com/v8/finance/chart/AAPL) | Real-share price (AAPL / NVDA / META / GOOGL) — Nasdaq close 10 Dec 2026: $341.43 / $125.57 / $649.34 / $271.98 | **Snapshot 11 Dec 2026** — browser fetch is blocked (no CORS headers, preflight 429) |
+| [Yahoo Finance](https://query2.finance.yahoo.com/v8/finance/chart/AAPL) | Real-share price (AAPL / NVDA / META / GOOGL) — Nasdaq close 29 Dec 2026: $343.40 / $140.11 / $722.07 / $285.55 | **Snapshot 30 Dec 2026** — browser fetch is blocked (no CORS headers, preflight 429) |
 | [Stooq](https://stooq.com/q/l/?s=aapl.us&f=sd2t2ohlcv&h&e=csv) | Tested as a CORS-friendly alternative for share prices | **Not usable** — CSV endpoint returns HTTP 404 (tested 11 Dec 2026) |
 
 Holder data is **live from GoPlus** (11 Dec 2026): AAPLc 6,313 holders / top-10 76.7%; NVDAc 14,204 / 79.7%; METAc 4,886 / 90.5%; GOOGLc 9,018 / 84.0%. If GoPlus fails when the page loads, the app falls back to these labelled snapshot values. No holder numbers are ever invented.
@@ -63,13 +63,17 @@ python3 ~/workspace/cloudflare-pages/deploy.py stockguard site/
 
 ## Project context
 
-StockGuard is a read-only analysis tool. It has no trading functionality at all.
+Built for the **Base Stocks Maxxing Builder Quest**, track **Agentic Stock Finance — $21,000** (submission deadline 13 Dec 2026 06:59 WIB; submit via video demo post on X tagging @buildonbase + the official form at https://forms.gle/VRVdzrCpBsSBXHNQA). This tool is analysis only: the quest forbids building trading for US users, and StockGuard has no trading functionality at all.
 
-**Differentiation:** StockGuard does **vetting, not just research**: a 5-pillar check (authenticity, peg, liquidity, holder concentration, contract flags) that resolves into a single SAFE / CAUTION / AVOID verdict with honest, sourced reasons — on four verified Coinbase tokenized stocks, with canonical contract addresses hardcoded (impostor tickers with the same symbols exist on Dexscreener and are excluded by design).
+**Differentiation:** the official showcase already lists a direct competitor, [StockSentinel](https://www.base.org/stocksmaxxing) ("AI research across all 415 stock tokens, priced against Chainlink feeds"). StockGuard differs by doing **vetting, not just research**: a 5-pillar check (authenticity, peg, liquidity, holder concentration, contract flags) that resolves into a single SAFE / CAUTION / AVOID verdict with honest, sourced reasons — on four verified Coinbase tokenized stocks, with canonical contract addresses hardcoded (impostor tickers with the same symbols exist on Dexscreener and are excluded by design).
 
 ## Disclaimer
 
 Read-only analysis tool. Not financial advice. Scores are rule-based heuristics from public data, not an audit. Tokenized stocks are not available to US persons. Always verify a contract address yourself before interacting with any token.
+
+## AI disclosure
+
+This project was built with AI assistance: **Youra**, a Muse-based assistant (powered by Muse Spark), working from research and verification done by the author. All market data, contract addresses, verdict rules and claims in this repo were checked against live public sources (Dexscreener, Yahoo Finance, GoPlus) on 11 Dec 2026; snapshot values are labelled as such in the app and in this README.
 
 ## License
 
